@@ -1,6 +1,6 @@
 # DevOps / SRE 学习手册
 
-这套文档把本机安装的 20 个 DevOps/SRE skills 逆向整理成面向人的学习材料。目标不是解释"某个 skill 怎么用"，而是把 skill 背后的**概念模型、工作流、决策依据和常见坑**讲清楚，让你能在真实项目里独立设计和排障。
+这套文档把本机安装的 20 个 DevOps/SRE skills 逆向整理成面向人的学习材料，并补充一份 agent 开发流程文档。目标不是解释"某个 skill 怎么用"，而是把背后的**概念模型、工作流、决策依据和常见坑**讲清楚，让你能在真实项目里独立设计和排障。
 
 - 源 skills：`~/.agents/skills/<skill>/`
 - 本文档：`/root/personal-skills/`
@@ -18,6 +18,7 @@
 | [03-database](03-database/README.md) | 数据库变更 | Schema/Data Migration、零停机、回滚 |
 | [04-observability](04-observability/README.md) | Metrics、Logs、Traces、Dashboards | Prometheus/PromQL、Grafana、Loki、OpenTelemetry/Tracing |
 | [05-sre-incident](05-sre-incident/README.md) | SRE 与事故响应 | SLO、告警、Runbook、On-call、Postmortem |
+| [06-agent-development](06-agent-development/01-spec-kit.md) | Agent 开发流程 | Spec Kit、spec-driven development、混合 agent 团队 |
 
 ## 推荐学习路线
 
@@ -45,6 +46,10 @@
 4. [On-call](05-sre-incident/04-on-call.md)：交接、升级、上下文传递。
 5. [Postmortem](05-sre-incident/05-postmortem.md)：复盘、根因、行动项。
 
+### 路线 D：Agent 开发
+
+1. [Spec Kit 与 Agent 开发流程](06-agent-development/01-spec-kit.md)：用 constitution/spec/plan/tasks/converge 开发 agent，并组织 omp、Claude Code 等混合团队。
+
 ## 文档结构
 
 每篇文档遵循同一结构：
@@ -60,7 +65,7 @@
 9. 自检清单
 10. 对应 skill 与延伸阅读
 
-## 来源 skill 映射
+## 来源映射
 
 | 文档 | 来源 skill |
 | --- | --- |
@@ -80,6 +85,7 @@
 | `05-sre-incident/03-runbooks.md` | `runbook` |
 | `05-sre-incident/04-on-call.md` | `on-call-handoff-patterns` + `oncall-irm` |
 | `05-sre-incident/05-postmortem.md` | `postmortem-writing` |
+| `06-agent-development/01-spec-kit.md` | 外部工具：`github/spec-kit` |
 
 ## 使用建议
 
