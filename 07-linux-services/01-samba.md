@@ -155,6 +155,18 @@ smbclient //127.0.0.1/share -U alice \
   -c 'put /tmp/samba-test.txt samba-test.txt; ls; del samba-test.txt'
 ```
 
+错误密码应返回 `NT_STATUS_LOGON_FAILURE`：`smbclient //127.0.0.1/share -U 'alice%wrong-password' -c 'ls'`。
+
+### 客户端访问
+
+| 客户端 | 地址 |
+|---|---|
+| Windows | `\\192.168.159.130\share` |
+| macOS | `smb://192.168.159.130/share` |
+| Linux | `smbclient //192.168.159.130/share -U alice` |
+
+远端连不上：先 `ping -c 3 192.168.159.130`、`nc -vz 192.168.159.130 445`；Windows 先 `net use * /delete` 清旧凭据。
+
 ### 日志和防火墙
 
 ```bash
