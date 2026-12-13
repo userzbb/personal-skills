@@ -1,6 +1,6 @@
 # DevOps / SRE 学习手册
 
-这套文档把本机安装的 20 个 DevOps/SRE skills 逆向整理成面向人的学习材料，并补充一份 agent 开发流程文档。目标不是解释"某个 skill 怎么用"，而是把背后的**概念模型、工作流、决策依据和常见坑**讲清楚，让你能在真实项目里独立设计和排障。
+这套文档把本机安装的 20 个 DevOps/SRE skills 逆向整理成面向人的学习材料，并补充 agent 开发流程和 Linux 服务运维文档。目标不是解释"某个 skill 怎么用"，而是把背后的**概念模型、工作流、决策依据和常见坑**讲清楚，让你能在真实项目里独立设计和排障。
 
 - 源 skills：`~/.agents/skills/<skill>/`
 - 本文档：`/root/personal-skills/`
@@ -19,6 +19,7 @@
 | [04-observability](04-observability/README.md) | Metrics、Logs、Traces、Dashboards | Prometheus/PromQL、Grafana、Loki、OpenTelemetry/Tracing |
 | [05-sre-incident](05-sre-incident/README.md) | SRE 与事故响应 | SLO、告警、Runbook、On-call、Postmortem |
 | [06-agent-development](06-agent-development/01-spec-kit.md) | Agent 开发流程 | Spec Kit、spec-driven development、混合 agent 团队 |
+| [07-linux-services](07-linux-services/README.md) | Linux 服务运维 | Samba 文件共享、认证、权限、故障排查 |
 
 ## 推荐学习路线
 
@@ -49,6 +50,10 @@
 ### 路线 D：Agent 开发
 
 1. [Spec Kit 与 Agent 开发流程](06-agent-development/01-spec-kit.md)：用 constitution/spec/plan/tasks/converge 开发 agent，并组织 omp、Claude Code 等混合团队。
+
+### 路线 E：Linux 服务运维
+
+1. [Samba 文件共享](07-linux-services/01-samba.md)：SMB/CIFS、认证共享、Linux 权限、445/139、常见故障与安全基线。
 
 ## 文档结构
 
@@ -86,6 +91,7 @@
 | `05-sre-incident/04-on-call.md` | `on-call-handoff-patterns` + `oncall-irm` |
 | `05-sre-incident/05-postmortem.md` | `postmortem-writing` |
 | `06-agent-development/01-spec-kit.md` | 外部工具：`github/spec-kit` |
+| `07-linux-services/01-samba.md` | 外部工具：Samba |
 
 ## 使用建议
 
