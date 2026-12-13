@@ -49,6 +49,8 @@ flowchart LR
 
 `/srv` 是 FHS 约定的“本机服务对外提供的数据目录”。`/srv/samba/share` 只是推荐路径，Samba 的 `path` 可以指向任何目录；真正起作用的是权限和配置。
 
+共享已有目录不需要复制：把 `path` 指向目标目录即可，例如 `[root] path = /root`；改 `read only` 后 `testparm -s` 并重启 `smbd`。`/root` 含 `.ssh`、`.aws`，只读也不能防读取，生产环境不要这样共享。
+
 ## 标准工作流
 
 1. **安装**：`samba` 提供服务，`smbclient` 用于验证。
